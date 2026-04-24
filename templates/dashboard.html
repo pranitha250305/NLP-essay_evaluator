@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+{% block title %}Essay Evaluation System | Dashboard{% endblock %}
+{% block content %}
+<main>
+  <section class="dashboard-head glass-card">
+    <div>
+      <p class="eyebrow">Essay Workspace</p>
+      <h2>Evaluate essays with rich feedback and semantic analysis</h2>
+      <p class="hero-text">
+        Enter a topic and essay below to generate preprocessing output, extracted features,
+        scoring, corrections, semantic relevance, and overall feedback.
+      </p>
+    </div>
+  </section>
+
+  <section class="workspace">
+    <div class="workspace-grid">
+      <div class="editor-card glass-card">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow">User Input</p>
+            <h3>Essay editor</h3>
+          </div>
+          <span class="chip">Protected route</span>
+        </div>
+        <label class="input-label" for="topic-input">Essay topic</label>
+        <input id="topic-input" class="text-input" type="text" placeholder="Example: Technology in modern education" />
+        <label class="input-label" for="essay-input">Essay text</label>
+        <textarea id="essay-input" placeholder="Write or paste your essay here. The system accepts essays of varying lengths and will score grammar, coherence, vocabulary, and topical relevance."></textarea>
+        <div class="editor-footer">
+          <p id="status-message">Enter at least 50 characters to unlock evaluation.</p>
+          <button id="evaluate-btn" class="solid-btn">Evaluate Essay</button>
+        </div>
+      </div>
+
+      <div class="summary-card glass-card">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow">Output Display</p>
+            <h3>Final evaluation</h3>
+          </div>
+          <span class="pulse-dot"></span>
+        </div>
+        <div class="score-panel">
+          <div class="score-value" id="final-score">--</div>
+          <div>
+            <p class="score-label">Final Score</p>
+            <p class="score-caption">Numerical score out of 100 based on your specified evaluation criteria.</p>
+          </div>
+        </div>
+        <div class="mini-metric-grid">
+          <article>
+            <span>Words</span>
+            <strong id="metric-words">0</strong>
+          </article>
+          <article>
+            <span>Sentences</span>
+            <strong id="metric-sentences">0</strong>
+          </article>
+          <article>
+            <span>Vocabulary</span>
+            <strong id="metric-vocab">0%</strong>
+          </article>
+          <article>
+            <span>Readability</span>
+            <strong id="metric-readability">0</strong>
+          </article>
+          <article>
+            <span>Grammar Errors</span>
+            <strong id="metric-grammar-errors">0</strong>
+          </article>
+          <article>
+            <span>Spelling Errors</span>
+            <strong id="metric-spelling-errors">0</strong>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="results-grid">
+      <section class="results-card glass-card">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow">Essay Scoring</p>
+            <h3>Scoring breakdown</h3>
+          </div>
+        </div>
+        <div class="metric-bars">
+          <div>
+            <div class="metric-line"><span>Grammar Accuracy</span><strong id="score-grammar">0</strong></div>
+            <div class="bar"><i id="bar-grammar" style="width: 0%"></i></div>
+          </div>
+          <div>
+            <div class="metric-line"><span>Coherence and Cohesion</span><strong id="score-coherence">0</strong></div>
+            <div class="bar"><i id="bar-coherence" style="width: 0%"></i></div>
+          </div>
+          <div>
+            <div class="metric-line"><span>Vocabulary Usage</span><strong id="score-vocabulary">0</strong></div>
+            <div class="bar"><i id="bar-vocabulary" style="width: 0%"></i></div>
+          </div>
+          <div>
+            <div class="metric-line"><span>Relevance to Topic</span><strong id="score-relevance">0</strong></div>
+            <div class="bar"><i id="bar-relevance" style="width: 0%"></i></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="results-card glass-card">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow">Semantic Analysis</p>
+            <h3>Contextual relevance</h3>
+          </div>
+        </div>
+        <div class="semantic-pill-row">
+          <article>
+            <span>Detected Topic</span>
+            <strong id="semantic-topic">Not analyzed</strong>
+          </article>
+          <article>
+            <span>Contextual Relevance</span>
+            <strong id="semantic-relevance">0%</strong>
+          </article>
+        </div>
+        <p id="semantic-note" class="semantic-note">Semantic insights will appear here after evaluation.</p>
+      </section>
+
+      <section class="feedback-card glass-card">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow">Feedback Generation</p>
+            <h3>Corrections and suggestions</h3>
+          </div>
+        </div>
+        <div class="feedback-columns">
+          <div>
+            <h4>Identified Errors</h4>
+            <ul id="identified-errors"><li>Run an evaluation to inspect the essay.</li></ul>
+          </div>
+          <div>
+            <h4>Suggested Corrections</h4>
+            <ul id="suggested-corrections"><li>Corrections will appear here.</li></ul>
+          </div>
+          <div>
+            <h4>Overall Feedback</h4>
+            <ul id="overall-feedback"><li>Feedback will appear here.</li></ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section class="history-panel glass-card">
+    <div class="card-heading">
+      <div>
+        <p class="eyebrow">Recent Activity</p>
+        <h3>Latest saved evaluations</h3>
+      </div>
+    </div>
+    <div class="history-grid">
+      {% for item in recent_submissions %}
+      <article>
+        <strong>{{ item["topic"] or "General Essay" }}</strong>
+        <span>Score: {{ item["final_score"] }}</span>
+        <p>{{ item["essay"][:120] }}{% if item["essay"]|length > 120 %}...{% endif %}</p>
+      </article>
+      {% else %}
+      <article>
+        <strong>No submissions yet</strong>
+        <p>Your first evaluated essay will appear here once you run the analyzer.</p>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+</main>
+{% endblock %}

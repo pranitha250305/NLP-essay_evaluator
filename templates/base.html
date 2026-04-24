@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Essay Evaluation System{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <div class="ambient ambient-one"></div>
+      <div class="ambient ambient-two"></div>
+      <nav class="topbar glass-card">
+        <a class="brand" href="{{ url_for('index') }}">
+          <div class="brand-mark">ES</div>
+          <div>
+            <p class="eyebrow">AI Writing Studio</p>
+            <h1>Essay Evaluation System</h1>
+          </div>
+        </a>
+        <div class="topbar-actions">
+          {% if current_user %}
+          <a class="ghost-btn" href="{{ url_for('dashboard') }}">Dashboard</a>
+          <a class="solid-btn" href="{{ url_for('logout') }}">Logout</a>
+          {% else %}
+          <a class="ghost-btn" href="{{ url_for('login') }}">Login</a>
+          <a class="solid-btn" href="{{ url_for('register') }}">Register</a>
+          {% endif %}
+        </div>
+      </nav>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="flash-stack">
+          {% for category, message in messages %}
+          <div class="flash {{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+        {% endif %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+    </div>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  </body>
+</html>

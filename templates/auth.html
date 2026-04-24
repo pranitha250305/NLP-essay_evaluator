@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Essay Evaluation System | {{ "Login" if mode == "login" else "Register" }}{% endblock %}
+{% block content %}
+<main class="auth-wrap">
+  <section class="auth-card glass-card">
+    <p class="eyebrow">{{ "Login" if mode == "login" else "Register" }}</p>
+    <h2>Essay evaluation using NLP preprocessing, scoring, and feedback system</h2>
+    <p class="auth-copy">{{ "Sign in to continue." if mode == "login" else "Create an account to continue." }}</p>
+
+    <form method="post" class="auth-form">
+      {% if mode == "register" %}
+      <label>
+        <span>Full name</span>
+        <input type="text" name="full_name" placeholder="Pranitha S" required />
+      </label>
+      {% endif %}
+      <label>
+        <span>Email</span>
+        <input type="email" name="email" placeholder="you@example.com" required />
+      </label>
+      <label>
+        <span>Password</span>
+        <input type="password" name="password" placeholder="At least 6 characters" required />
+      </label>
+      <button type="submit" class="solid-btn auth-submit">
+        {{ "Login" if mode == "login" else "Register" }}
+      </button>
+    </form>
+
+    <p class="auth-switch">
+      {% if mode == "login" %}
+      Need an account? <a href="{{ url_for('register') }}">Register here</a>
+      {% else %}
+      Already have an account? <a href="{{ url_for('login') }}">Login here</a>
+      {% endif %}
+    </p>
+  </section>
+</main>
+{% endblock %}

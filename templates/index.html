@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Essay Evaluation System{% endblock %}
+{% block content %}
+<header class="hero">
+  <section class="hero-grid">
+    <div class="hero-copy glass-card">
+      <p class="eyebrow">AI-Based Essay Evaluation and Feedback System</p>
+      <h2>Essay evaluation using NLP preprocessing, scoring, and feedback system</h2>
+      <div class="hero-actions">
+        <a href="{{ url_for('register') }}" class="solid-btn">Create Account</a>
+        <a href="{{ url_for('login') }}" class="ghost-btn">Sign In</a>
+      </div>
+    </div>
+    <div class="hero-panel glass-card">
+      <div class="panel-badge">Smart Overview</div>
+      <div class="preview-orb">
+        <span>92</span>
+        <small>Sample Score</small>
+      </div>
+      <div class="preview-stack">
+        <article class="preview-card">
+          <strong>Grammar Check</strong>
+          <span>Corrections and accuracy insights</span>
+        </article>
+        <article class="preview-card">
+          <strong>Topic Relevance</strong>
+          <span>Context-aware essay scoring</span>
+        </article>
+        <article class="preview-card">
+          <strong>Feedback Output</strong>
+          <span>Clear suggestions for improvement</span>
+        </article>
+      </div>
+      <div class="preview-tag-row">
+        <span>Scoring</span>
+        <span>Feedback</span>
+        <span>Analysis</span>
+      </div>
+    </div>
+  </section>
+</header>
+
+<main>
+  <section class="features">
+    <div class="section-heading">
+      <p class="eyebrow">System Modules</p>
+    </div>
+    <div class="feature-grid feature-grid-wide">
+      <article class="feature-card glass-card">
+        <span class="feature-icon">01</span>
+        <h4>Authentication</h4>
+        <p>Secure login and optional registration with hashed passwords and protected dashboard access.</p>
+      </article>
+      <article class="feature-card glass-card">
+        <span class="feature-icon">02</span>
+        <h4>Essay Input</h4>
+        <p>Responsive editor for essays of varying length with clear status messaging and topic input.</p>
+      </article>
+      <article class="feature-card glass-card">
+        <span class="feature-icon">03</span>
+        <h4>Preprocessing</h4>
+        <p>Lowercasing, tokenization, stopword removal, and lemmatization are returned in the results UI.</p>
+      </article>
+      <article class="feature-card glass-card">
+        <span class="feature-icon">04</span>
+        <h4>Grammar and Spell Check</h4>
+        <p>Detected issues, spelling mistakes, and suggested corrections appear alongside the score.</p>
+      </article>
+      <article class="feature-card glass-card">
+        <span class="feature-icon">05</span>
+        <h4>Feature Extraction</h4>
+        <p>Word count, sentence count, vocabulary richness, readability, and grammar counts are computed live.</p>
+      </article>
+      <article class="feature-card glass-card">
+        <span class="feature-icon">06</span>
+        <h4>Semantic Analysis</h4>
+        <p>Contextual relevance and topic fit are shown with a transformer-enabled path and graceful fallback.</p>
+      </article>
+    </div>
+  </section>
+</main>
+{% endblock %}
